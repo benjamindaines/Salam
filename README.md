@@ -1,3 +1,9 @@
+## Known issues:
+- Not every QR generator does a proper job, enclosing the uri in single quotes seems to help with the one I'm using.
+- URI must be structured with `anon=anon.host.address` not sure if this is standards compliant or not
+- Upon joining MUC, user doesn't appear, nor download history until after they send a first message. 
+- Would be nice to be able to view the room topic / info. 
+
 <h1>Salam<a href="https://islamware.cybertopia.xyz"><img align="right" src="https://islamware.cybertopia.xyz/badges/c-cpp-java-js-go-rust.svg" alt="// ISLAMWARE"></a></h1>
 
 The very first word in instant messaging.

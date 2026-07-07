@@ -44,7 +44,14 @@ public class XmppUriLauncher {
         Log.d(Config.LOGTAG, "trying to launch: " + uri);
         final Intent intent;
         final var jid = uri.asJid();
-
+/*
+	Log.d(Config.LOGTAG, "ANON-DEBUG uri=" + uri
+        + " isAnonymousJoin=" + uri.isAnonymousJoin()
+        + " isAddress=" + uri.isAddress()
+        + " isActionJoin=" + uri.isAction(MiniUri.Xmpp.ACTION_JOIN)
+        + " anonHost=" + uri.getAnonHost()
+        + " accounts=" + accounts.size());
+*/
         if (uri.isAnonymousJoin() && jid != null && !hasRealAccount(accounts)) {
             final Intent anon = new Intent(context, AnonymousJoinActivity.class);
             anon.putExtra(AnonymousJoinActivity.EXTRA_ROOM, jid.asBareJid().toString());
