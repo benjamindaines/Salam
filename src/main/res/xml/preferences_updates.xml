@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/pref_category_updates">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/update_check_enabled"
+            android:icon="@drawable/ic_system_update_24dp"
+            android:key="update_check_enabled"
+            android:summary="@string/pref_update_check_enabled_summary"
+            android:title="@string/pref_update_check_enabled" />
+        <ListPreference
+            android:defaultValue="86400"
+            android:dependency="update_check_enabled"
+            android:entries="@array/update_check_frequency_entries"
+            android:entryValues="@array/update_check_frequency_entry_values"
+            android:icon="@drawable/ic_calendar_month_24dp"
+            android:key="update_check_frequency"
+            android:title="@string/pref_update_frequency"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/update_over_mobile"
+            android:dependency="update_check_enabled"
+            android:icon="@drawable/ic_settings_ethernet_24dp"
+            android:key="update_over_mobile"
+            android:summary="@string/pref_update_over_mobile_summary"
+            android:title="@string/pref_update_over_mobile" />
+        <Preference
+            android:icon="@drawable/ic_sync_24dp"
+            android:key="check_for_updates_now"
+            android:title="@string/pref_check_for_updates_now" />
+    </PreferenceCategory>
+</PreferenceScreen>

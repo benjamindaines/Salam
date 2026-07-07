@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/background_chat_wallpaper">
+
+        <ImageView
+            android:id="@+id/background_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/custom_background"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <eu.siacs.conversations.ui.widget.InterceptingListView
+            android:id="@+id/messages_view"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/snackbar"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:listSelector="@android:color/transparent"
+            android:stackFromBottom="true"
+            android:transcriptMode="normal"
+            tools:listitem="@layout/item_message_end" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/scroll_to_bottom_button"
+            style="?attr/floatingActionButtonSmallSurfaceStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/messages_view"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_keyboard_double_arrow_down_24dp"
+            android:visibility="visible"
+            app:backgroundTint="?colorSurface"
+            app:useCompatPadding="true" />
+
+        <eu.siacs.conversations.ui.widget.UnreadCountCustomView
+            android:id="@+id/unread_count_custom_view"
+            android:layout_width="18sp"
+            android:layout_height="18sp"
+            android:layout_alignTop="@+id/scroll_to_bottom_button"
+            android:layout_alignEnd="@+id/scroll_to_bottom_button"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            android:elevation="8dp"
+            android:visibility="gone"
+            app:backgroundColor="?colorPrimary"
+            app:textColor="?colorOnPrimary"
+            tools:ignore="RtlCompat" />
+
+        <!-- Floating date header — hovers centered under the toolbar and shows
+             the day of the topmost visible message once scrolled up past
+             today. Styled like the inline date
+             separator bubble. -->
+        <TextView
+            android:id="@+id/date_header_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/background_message_separator"
+            android:backgroundTint="?colorSecondaryContainer"
+            android:elevation="6dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textAppearance="?textAppearanceBodyMedium"
+            android:textColor="?colorOnSecondaryContainer"
+            android:visibility="gone"
+            tools:text="Yesterday" />
+
+        <!-- Voice recording overlay (covers bottom portion for bar + lock) -->
+        <eu.siacs.conversations.ui.widget.VoiceRecordingView
+            android:id="@+id/voice_recording_view"
+            android:layout_width="match_parent"
+            android:layout_height="350dp"
+            android:layout_alignParentBottom="true"
+            android:elevation="8dp"
+            android:visibility="gone" />
+
+        <!-- Transparent scrim to dismiss drawer/emoji on outside tap -->
+        <View
+            android:id="@+id/overlay_dismiss"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="false"
+            android:visibility="gone" />
+
+        <!-- Attachment drawer (hidden by default, above input) -->
+        <include
+            android:id="@+id/attachment_drawer"
+            layout="@layout/dialog_attachment_choices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/textsend"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone" />
+
+        <!-- Quote preview bar (above input) -->
+        <LinearLayout
+            android:id="@+id/quote_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/textsend"
+            android:background="@drawable/background_quote_preview"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="match_parent"
+                android:background="?colorPrimary" />
+
+            <ImageView
+                android:id="@+id/quote_preview_media_icon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="8dp"
+                android:scaleType="centerInside"
+                android:visibility="gone"
+                app:tint="?colorOnSurfaceVariant" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/quote_preview_sender"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?textAppearanceLabelMedium"
+                    android:textColor="?colorPrimary"
+                    android:textStyle="bold"
+                    tools:text="John" />
+
+                <TextView
+                    android:id="@+id/quote_preview_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAppearance="?textAppearanceBodySmall"
+                    android:textColor="?colorOnSurfaceVariant"
+                    tools:text="Hey, how are you?" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/quote_preview_cancel"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="?android:selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cancel"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_close_24dp"
+                app:tint="?colorOnSurfaceVariant" />
+        </LinearLayout>
+
+        <!-- input bar -->
+        <LinearLayout
+            android:id="@+id/textsend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:background="@android:color/transparent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="62dp"
+            android:paddingVertical="6dp">
+
+            <!-- Stretched bubble with emoji, text input, attach, camera -->
+            <LinearLayout
+                android:id="@+id/input_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/background_input_field"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/text_input_hint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:maxLines="1"
+                    android:textAppearance="?textAppearanceBodySmall"
+                    android:textColor="?colorPrimary"
+                    android:visibility="visible"
+                    tools:text="@string/private_message_to" />
+
+                <LinearLayout
+                    android:id="@+id/url_preview_compose"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="@drawable/background_url_preview_compose"
+                    android:gravity="center_vertical"
+                    android:minHeight="58dp"
+                    android:orientation="horizontal"
+                    android:padding="6dp"
+                    android:visibility="gone">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/url_preview_compose_image"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="10dp"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersLight" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/url_preview_compose_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="?textAppearanceBodyMedium"
+                            android:textColor="?colorOnSurface"
+                            android:textStyle="bold"
+                            tools:text="Potato - Wikipedia" />
+
+                        <TextView
+                            android:id="@+id/url_preview_compose_site"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:singleLine="true"
+                            android:textAppearance="?textAppearanceBodySmall"
+                            android:textColor="?colorOnSurfaceVariant"
+                            tools:text="en.wikipedia.org" />
+
+                        <!-- Description kept in the binding tree (some sites lack
+                             a title, so we may show description as fallback). -->
+                        <TextView
+                            android:id="@+id/url_preview_compose_description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="?textAppearanceBodySmall"
+                            android:textColor="?colorOnSurfaceVariant"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/url_preview_compose_dismiss"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="?android:selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/cancel"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_close_24dp"
+                        app:tint="?colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/media_preview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:orientation="horizontal"
+                    android:requiresFadingEdge="horizontal"
+                    android:visibility="gone"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_media_preview" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <!-- Emoji / voice-to-text / keyboard button. translationY nudges
+                         whichever icon is showing up 1px to sit on the text line. -->
+                    <ImageButton
+                        android:id="@+id/emoji_button"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?android:selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/add_reaction"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_add_reaction_24dp"
+                        android:translationY="-1px"
+                        app:tint="?colorOnSurfaceVariant" />
+
+                    <eu.siacs.conversations.ui.widget.EditMessage
+                        android:id="@+id/textinput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:ems="10"
+                        android:fallbackLineSpacing="false"
+                        android:hint="@string/send_message"
+                        android:imeOptions="flagNoExtractUi|actionSend"
+                        android:inputType="textShortMessage|textMultiLine|textCapSentences"
+                        android:maxLines="6"
+                        android:minHeight="36dp"
+                        android:minLines="1"
+                        android:paddingVertical="8dp"
+                        android:textColor="?colorOnSurface"
+                        android:textColorHint="?colorOutline"
+                        android:textCursorDrawable="@drawable/cursor_on_tertiary_container">
+
+                        <requestFocus />
+                    </eu.siacs.conversations.ui.widget.EditMessage>
+
+                    <!-- Spacer to push buttons right when text input is hidden -->
+                    <View
+                        android:id="@+id/input_spacer"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:visibility="gone" />
+
+                    <!-- Attachment button (clip) -->
+                    <ImageButton
+                        android:id="@+id/attach_button"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?android:selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/attach_file"
+                        android:padding="8dp"
+                        android:rotation="135"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_attach_file_24dp"
+                        android:translationY="-1px"
+                        app:tint="?colorOnSurfaceVariant" />
+
+                    <!-- Camera button -->
+                    <ImageButton
+                        android:id="@+id/camera_button"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?android:selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/attach_take_picture"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_camera_alt_24dp"
+                        android:translationY="-1px"
+                        app:tint="?colorOnSurfaceVariant" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Mic / Send button — outside textsend, always on top -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/textSendButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="6dp"
+            android:contentDescription="@string/send_message"
+            android:src="@drawable/ic_mic_24dp"
+            android:stateListAnimator="@null"
+            app:backgroundTint="?colorPrimary"
+            app:elevation="20dp"
+            app:fabCustomSize="54dp"
+            app:hoveredFocusedTranslationZ="0dp"
+            app:pressedTranslationZ="0dp"
+            app:maxImageSize="24dp"
+            app:borderWidth="0dp"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular"
+            app:tint="?colorOnPrimary" />
+
+        <RelativeLayout
+            android:id="@+id/snackbar"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/quote_preview"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/snackbar"
+            android:minHeight="48dp"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/snackbar_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="24dp"
+                android:layout_toStartOf="@+id/snackbar_action"
+                android:textColor="?colorOnSurfaceInverse"
+                tools:text="@string/conference_kicked" />
+
+            <TextView
+                android:id="@+id/snackbar_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:paddingLeft="24dp"
+                android:paddingTop="16dp"
+                android:paddingRight="24dp"
+                android:paddingBottom="16dp"
+                android:textAllCaps="true"
+                android:textColor="?colorOnSurfaceInverse"
+                android:textStyle="bold"
+                tools:text="@string/leave" />
+        </RelativeLayout>
+
+        <!-- Quick video recording overlay (full screen, initially hidden) -->
+        <FrameLayout
+            android:id="@+id/quick_video_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black"
+            android:elevation="32dp"
+            android:visibility="gone">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/quick_video_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Top bar — flash button only -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="top"
+                android:background="#40000000"
+                android:gravity="center_vertical|end"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageButton
+                    android:id="@+id/quick_video_flash"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?android:selectableItemBackgroundBorderless"
+                    android:contentDescription="Flash"
+                    android:src="@drawable/ic_flash_off_24dp"
+                    app:tint="@android:color/white" />
+
+            </LinearLayout>
+
+            <!-- Recording timer — centered, matches CameraActivity -->
+            <TextView
+                android:id="@+id/quick_video_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="64dp"
+                android:background="@drawable/bg_recording_timer"
+                android:elevation="2dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="00:00"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+        </FrameLayout>
+
+        <!-- Emoji picker panel (at bottom, input bar sits above it) -->
+        <eu.siacs.conversations.ui.widget.CuratedEmojiPickerView
+            android:id="@+id/emoji_picker"
+            android:layout_width="match_parent"
+            android:layout_height="360dp"
+            android:layout_alignParentBottom="true"
+            android:background="?colorSurface"
+            android:visibility="gone" />
+
+    </RelativeLayout>
+</layout>

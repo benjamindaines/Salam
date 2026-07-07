@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Body of the moderator "Voice requests" dialog: a scrollable list of requester
+     rows (checkboxes) plus an empty-state line shown when none are pending. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="320dp">
+
+        <LinearLayout
+            android:id="@+id/voice_requests_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="8dp" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/voice_requests_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="24dp"
+        android:text="@string/no_voice_requests"
+        android:textAppearance="?textAppearanceBodyMedium"
+        android:visibility="gone" />
+</FrameLayout>

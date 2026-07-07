@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/search_results_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_chat_wallpaper">
+
+            <ListView
+                android:id="@+id/search_results"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:cacheColorHint="@android:color/transparent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:listSelector="@android:color/transparent"
+                android:stackFromBottom="true" />
+
+            <!-- Floating date pill — mirrors the chat view's date_header_pill;
+                 hovers under the toolbar and flips as you scroll the results. -->
+            <TextView
+                android:id="@+id/date_header_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/background_message_separator"
+                android:backgroundTint="?colorSecondaryContainer"
+                android:elevation="6dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textAppearance="?textAppearanceBodyMedium"
+                android:textColor="?colorOnSecondaryContainer"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Search bar lives at the BOTTOM (chat-style): you type here and the
+             newest match sits right above it. windowSoftInputMode=adjustResize
+             keeps this bar above the keyboard. -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:background="?colorSurface"
+            android:elevation="0dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="?attr/actionBarSize" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+    </LinearLayout>
+</layout>

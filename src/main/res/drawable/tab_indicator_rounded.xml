@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded selection indicator for the filter tabs. Color comes from
+     app:tabIndicatorColor; height from app:tabIndicatorHeight. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="3dp" />
+    <solid android:color="@android:color/white" />
+</shape>

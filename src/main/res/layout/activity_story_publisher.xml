@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- Colored background -->
+    <View
+        android:id="@+id/story_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF5722" />
+
+    <!-- Close button -->
+    <ImageView
+        android:id="@+id/story_close"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="?selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_close_24dp"
+        app:tint="@android:color/white" />
+
+    <!-- Text input centered -->
+    <EditText
+        android:id="@+id/story_text_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@null"
+        android:gravity="center"
+        android:hint="@string/story_type_hint"
+        android:inputType="textMultiLine"
+        android:maxLines="10"
+        android:paddingHorizontal="32dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#80FFFFFF"
+        android:textSize="24sp" />
+
+    <!-- Color picker on the right -->
+    <eu.siacs.conversations.scribbles.widget.VerticalSlideColorPicker
+        android:id="@+id/story_color_picker"
+        android:layout_width="28dp"
+        android:layout_height="240dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="12dp" />
+
+    <!-- Send FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/story_send_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_send_24dp"
+        app:backgroundTint="?colorPrimary"
+        app:tint="?colorOnPrimary" />
+</FrameLayout>

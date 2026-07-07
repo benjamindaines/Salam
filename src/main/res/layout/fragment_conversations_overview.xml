@@ -1,0 +1,63 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <!-- paddingTop = breathing room between the filter-tabs indicator
+             (green underline) and the first row's avatar at rest. Lives
+             on the list, not on the tabs, so the indicator itself doesn't
+             move. clipToPadding=false so the padding only reserves space
+             when nothing is scrolled — once the user scrolls, rows pass
+             through the padding zone and get clipped at the very top of
+             the list, instead of leaving a visible empty strip beneath
+             the green line. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="4dp"
+            android:clipToPadding="false"
+            android:scrollbars="vertical" />
+
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/empty_chat_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="48dp">
+
+            <ImageView
+                android:id="@+id/empty_chat_hint_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:src="@drawable/ic_forum_thin_48dp"
+                app:tint="?colorPrimary" />
+
+            <TextView
+                android:id="@+id/empty_chat_hint_text"
+                style="?textAppearanceBodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/empty_chat_hint_image"
+                android:gravity="center"
+                android:text="@string/empty_conversations_list_hint" />
+        </RelativeLayout>
+
+        <!-- circular blue FAB with pencil icon -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            android:contentDescription="@string/start_chat"
+            android:src="@drawable/ic_edit_24dp"
+            app:backgroundTint="?colorPrimary"
+            app:tint="?colorOnPrimary" />
+    </FrameLayout>
+</layout>

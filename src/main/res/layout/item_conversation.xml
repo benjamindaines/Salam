@@ -1,0 +1,221 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <FrameLayout
+        android:background="?colorSurfaceContainerHighest"
+        android:foreground="@drawable/focused_conversation_highlight"
+        android:defaultFocusHighlightEnabled="false"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:descendantFocusability="blocksDescendants">
+
+        <!-- Mark-read check mark. Sits BEHIND the frame (hidden at rest) over
+             the avatar's spot, so swiping the frame right reveals it in the
+             gutter and sliding the frame back covers it again — like the date
+             pill hiding under the toolbar. Tint flips to blue past the
+             threshold. -->
+        <ImageView
+            android:id="@+id/swipe_check_mark"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="30dp"
+            android:src="@drawable/ic_done_all_24dp"
+            android:visibility="gone"
+            app:tint="#FFFFFFFF"
+            tools:ignore="ContentDescription" />
+
+        <FrameLayout
+            android:background="?colorSurface"
+            android:id="@+id/frame"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/conversation_row_content"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:selectableItemBackground"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp">
+
+                <!-- Circular avatar with presence dot overlay -->
+                <FrameLayout
+                    android:id="@+id/avatar_frame"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/conversation_image"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
+
+                    <View
+                        android:id="@+id/presence_dot"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:background="@drawable/bg_presence_dot"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <!-- Title + subtitle stacked vertically. When the subtitle row
+                     is GONE (empty conversation), the LinearLayout collapses
+                     to just the title row and centers vertically — same
+                     pattern MaterialToolbar uses for title/subtitle. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@+id/avatar_frame"
+                    android:layoutDirection="ltr"
+                    android:orientation="vertical">
+
+                    <!-- Top row: title (stretches) + timestamp (right) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="true"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/conversation_name"
+                            style="?textAppearanceTitleMedium"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textDirection="ltr"
+                            android:textAlignment="viewStart"
+                            tools:text="Juliet Capulet" />
+
+                        <TextView
+                            android:id="@+id/conversation_lastupdate"
+                            style="?textAppearanceBodySmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            tools:text="23:42" />
+                    </LinearLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/conversation_lastwrapper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp">
+
+                        <TextView
+                            android:id="@+id/sender_name"
+                            style="?textAppearanceBodyMedium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="5sp"
+                            android:gravity="center_vertical"
+                            android:maxLines="1"
+                            android:minHeight="18sp"
+                            android:text="@string/me"
+                            android:textColor="?colorOnSurfaceVariant"
+                            android:textDirection="ltr"
+                            android:textAlignment="viewStart"
+                            android:visibility="visible" />
+
+                        <LinearLayout
+                            android:id="@+id/txt_img_wrapper"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignWithParentIfMissing="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@+id/message_status"
+                            android:layout_toEndOf="@id/sender_name"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/conversation_lastmsg_img"
+                                android:layout_width="18sp"
+                                android:layout_height="18sp"
+                                android:layout_marginEnd="5sp"
+                                app:tint="?colorControlNormal" />
+
+                            <TextView
+                                android:id="@+id/conversation_lastmsg"
+                                style="?textAppearanceBodyMedium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:gravity="center_vertical"
+                                android:maxLines="1"
+                                android:minHeight="18sp"
+                                android:scrollHorizontally="false"
+                                android:textColor="?colorOnSurfaceVariant"
+                                android:textDirection="ltr"
+                                android:textAlignment="viewStart"
+                                tools:text="Hi. What's up?" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/message_status"
+                            android:layout_width="18sp"
+                            android:layout_height="18sp"
+                            android:layout_alignWithParentIfMissing="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="4dp"
+                            android:layout_toStartOf="@+id/notification_status"
+                            android:src="@drawable/ic_done_all_24dp"
+                            app:tint="?colorPrimary"
+                            android:visibility="gone" />
+
+                        <ImageView
+                            android:id="@+id/notification_status"
+                            android:layout_width="18sp"
+                            android:layout_height="18sp"
+                            android:layout_alignWithParentIfMissing="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="4dp"
+                            android:layout_toStartOf="@+id/pinned_on_top"
+                            android:src="@drawable/ic_notifications_24dp"
+                            android:visibility="visible" />
+
+                        <ImageView
+                            android:id="@+id/pinned_on_top"
+                            android:layout_width="18sp"
+                            android:layout_height="18sp"
+                            android:layout_alignWithParentIfMissing="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="4dp"
+                            android:layout_toStartOf="@+id/unread_count"
+                            android:src="@drawable/ic_star_24dp"
+                            android:visibility="visible" />
+
+                        <eu.siacs.conversations.ui.widget.UnreadCountCustomView
+                            android:id="@+id/unread_count"
+                            android:layout_width="22sp"
+                            android:layout_height="22sp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="1dp"
+                            android:visibility="gone"
+                            app:backgroundColor="?colorPrimary"
+                            app:textColor="?colorOnPrimary" />
+
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </FrameLayout>
+    </FrameLayout>
+</layout>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_quick_reaction"
+    android:elevation="8dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="4dp">
+
+    <TextView
+        android:id="@+id/emoji_1"
+        style="@style/QuickReactionEmoji"
+        android:text="👍" />
+
+    <TextView
+        android:id="@+id/emoji_2"
+        style="@style/QuickReactionEmoji"
+        android:text="😅" />
+
+    <TextView
+        android:id="@+id/emoji_3"
+        style="@style/QuickReactionEmoji"
+        android:text="🤣" />
+
+    <TextView
+        android:id="@+id/emoji_4"
+        style="@style/QuickReactionEmoji"
+        android:text="😛" />
+
+    <TextView
+        android:id="@+id/emoji_5"
+        style="@style/QuickReactionEmoji"
+        android:text="😉" />
+
+    <TextView
+        android:id="@+id/emoji_6"
+        style="@style/QuickReactionEmoji"
+        android:text="🫡" />
+
+    <TextView
+        android:id="@+id/emoji_7"
+        style="@style/QuickReactionEmoji"
+        android:text="💯" />
+
+    <TextView
+        android:id="@+id/emoji_8"
+        style="@style/QuickReactionEmoji"
+        android:text="🚀" />
+
+    <TextView
+        android:id="@+id/emoji_more"
+        style="@style/QuickReactionEmoji"
+        android:text="+"
+        android:textColor="?colorOnSurfaceVariant"
+        android:textSize="20sp" />
+
+</LinearLayout>

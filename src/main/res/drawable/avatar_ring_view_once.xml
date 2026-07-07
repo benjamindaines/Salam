@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outer ring for view-once stories — red, so a one-time story reads as
+     special before it's opened. Same geometry as avatar_ring_unviewed. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="2dp"
+        android:color="@color/story_ring_view_once" />
+    <solid android:color="@android:color/transparent" />
+</shape>

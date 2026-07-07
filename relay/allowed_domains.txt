@@ -1,0 +1,10 @@
+# Allowed JIDs and domains for the companion relay.
+# One entry per line. `#` starts a comment.
+#
+# Whole domain:        example.com
+# Single bare JID:     alice@strict.org
+#
+# Match is case-insensitive. The phone's hello sends its bare JID;
+# its domain part (after @) is matched here.
+
+# example.com

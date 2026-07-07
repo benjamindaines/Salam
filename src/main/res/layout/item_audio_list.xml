@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:focusable="true"
+    android:defaultFocusHighlightEnabled="false"
+    android:descendantFocusability="blocksDescendants"
+    android:paddingVertical="@dimen/bubble_vertical_padding">
+
+    <!-- Date header (shown conditionally) -->
+    <TextView
+        android:id="@+id/date_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:layout_marginTop="4dp"
+        android:textAppearance="?textAppearanceBodySmall"
+        android:textColor="?colorPrimary"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Bubble wrapper for alignment -->
+    <FrameLayout
+        android:id="@+id/audio_bubble_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/bubble_horizontal_padding">
+
+        <!-- Audio bubble — matches chat message style -->
+        <LinearLayout
+            android:id="@+id/audio_bubble"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/background_message_bubble"
+            android:backgroundTint="?colorTertiaryContainer"
+            android:minHeight="@dimen/bubble_avatar_size"
+            android:orientation="vertical">
+
+            <!-- Audio player — identical to chat layout -->
+            <RelativeLayout
+                android:id="@+id/audio_player"
+                android:layout_width="@dimen/audio_player_width"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="0dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="0dp">
+
+                <!-- Avatar / Speed button share this spot, left of play button -->
+                <FrameLayout
+                    android:id="@+id/audio_avatar_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:minHeight="70dp"
+                    android:paddingStart="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:paddingEnd="0dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/audio_avatar"
+                        android:layout_width="@dimen/audio_avatar_size"
+                        android:layout_height="@dimen/audio_avatar_size"
+                        android:layout_gravity="center"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
+
+                    <!-- Speed button replaces avatar during playback -->
+                    <TextView
+                        android:id="@+id/speed_button"
+                        android:layout_width="54dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_speed_circle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="2dp"
+                        android:singleLine="true"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="8sp"
+                        android:autoSizeMaxTextSize="14sp"
+                        android:text="1×"
+                        android:textColor="?colorOnSurface"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/play_pause"
+                    style="@style/Widget.Conversations.OutlinedIconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/audio_avatar_container"
+                    android:layout_marginStart="-6dp"
+                    app:icon="@drawable/ic_play_rounded_24dp"
+                    app:iconSize="34dp" />
+
+                <eu.siacs.conversations.ui.widget.WaveformView
+                    android:id="@+id/progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/play_pause"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:id="@+id/runtime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/progress"
+                    android:layout_alignStart="@+id/progress"
+                    android:layout_marginTop="9dp"
+                    android:textAppearance="?textAppearanceBodySmall" />
+            </RelativeLayout>
+
+            <!-- Time of day inside bubble like chat -->
+            <TextView
+                android:id="@+id/audio_time_of_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="4dp"
+                android:textAppearance="?textAppearanceBodySmall"
+                android:textColor="?colorOnSurfaceVariant" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

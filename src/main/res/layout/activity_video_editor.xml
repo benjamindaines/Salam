@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Video fills the entire screen -->
+    <TextureView
+        android:id="@+id/video_texture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- Editor overlay on top of video (transparent, for annotations) -->
+    <eu.siacs.conversations.imageeditor.ImageEditorView
+        android:id="@+id/video_editor_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- Play/pause indicator (visual only, non-interactive) -->
+    <ImageView
+        android:id="@+id/play_pause_indicator"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_play_arrow_24dp"
+        android:background="@drawable/circle_universal_overlay"
+        android:padding="12dp"
+        android:alpha="0.7"
+        android:clickable="false"
+        android:focusable="false"
+        android:contentDescription="@string/play_audio" />
+
+    <!-- Top bar: [X] [undo] [delete] ... [check]. fitsSystemWindows
+         turns the status-bar inset into top padding so the X clears the
+         status bar / display cutout on every device — matches the photo
+         editor's HUD. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:fitsSystemWindows="true"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/btn_close"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/cancel"
+            android:padding="6dp"
+            android:src="@drawable/ic_close_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/undo_delete_container"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/btn_close"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/btn_undo"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/undo"
+                android:padding="6dp"
+                android:src="@drawable/ic_undo_32"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:id="@+id/btn_delete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/delete"
+                android:padding="6dp"
+                android:src="@drawable/ic_trash_filled_32"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/right_buttons_barrier"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="btn_view_once,btn_save,btn_send,btn_confirm" />
+
+        <ImageView
+            android:id="@+id/btn_send"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/send_message"
+            android:padding="6dp"
+            android:src="@drawable/ic_send_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/btn_save"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/attach_file"
+            android:padding="6dp"
+            android:src="@drawable/ic_attach_file_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintEnd_toStartOf="@id/btn_send"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/btn_view_once"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/view_once_media"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_view_once_24dp"
+            app:layout_constraintEnd_toStartOf="@id/btn_save"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/btn_confirm"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ok"
+            android:padding="6dp"
+            android:src="@drawable/ic_check_white_24dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Tools vertically centered on the left -->
+    <LinearLayout
+        android:id="@+id/tools_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/btn_text"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ImageEditorHud_add_text"
+            android:padding="4dp"
+            android:src="@drawable/ic_text_32" />
+
+        <ImageView
+            android:id="@+id/btn_draw"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ImageEditorHud_brush_marker"
+            android:padding="4dp"
+            android:src="@drawable/ic_brush_marker_32" />
+
+        <ImageView
+            android:id="@+id/btn_highlight"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ImageEditorHud_brush_highlight"
+            android:padding="4dp"
+            android:src="@drawable/ic_brush_highlight_32" />
+
+        <ImageView
+            android:id="@+id/btn_eraser"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ImageEditorHud_eraser"
+            android:padding="4dp"
+            android:src="@drawable/ic_eraser_32"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Brush thickness picker: small / medium (default) / large / xlarge.
+         Visible only while DRAW or HIGHLIGHT annotation mode is active.
+         marginBottom is sized to land roughly at the trim view's vertical
+         position (trim sits ~58dp..114dp from the screen bottom; this
+         centres a 40dp pill on that band) so toggling between idle and
+         DRAW/HIGHLIGHT swaps the trim and the brush picker at the same
+         visual location. -->
+    <LinearLayout
+        android:id="@+id/video_thickness_selector"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="66dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/video_thickness_small"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/circle_thickness_button"
+            android:contentDescription="@string/ImageEditorHud_thickness"
+            android:src="@drawable/ic_thickness_small" />
+
+        <ImageView
+            android:id="@+id/video_thickness_medium"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/circle_thickness_button"
+            android:contentDescription="@string/ImageEditorHud_thickness"
+            android:src="@drawable/ic_thickness_medium" />
+
+        <ImageView
+            android:id="@+id/video_thickness_large"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/circle_thickness_button"
+            android:contentDescription="@string/ImageEditorHud_thickness"
+            android:src="@drawable/ic_thickness_large" />
+
+        <ImageView
+            android:id="@+id/video_thickness_xlarge"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/circle_thickness_button"
+            android:contentDescription="@string/ImageEditorHud_thickness"
+            android:src="@drawable/ic_thickness_xlarge" />
+    </LinearLayout>
+
+    <!-- Bottom controls: trim + info row, overlaid at bottom -->
+    <LinearLayout
+        android:id="@+id/bottom_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <!-- Video trim view -->
+        <eu.siacs.conversations.ui.widget.VideoTrimView
+            android:id="@+id/video_trim_view"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="16dp" />
+
+        <!-- Info row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="6dp">
+
+            <ImageView
+                android:id="@+id/btn_mute"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_volume_up_24dp"
+                android:padding="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                app:tint="@android:color/white"
+                android:contentDescription="@string/mute" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/duration_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/size_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#AAFFFFFF"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_resolution"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:minWidth="72dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:background="@drawable/bg_video_editor_pill"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Color picker + palette on the right side. The activity's
+         applySystemBarInsets listener sets the top padding to the
+         status-bar inset (same way it pads top_bar), so the 80dp
+         marginTop on the picker matches the photo editor's
+         status-bar-inset + 48dp top-button row + 32dp gap. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/color_picker_group"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone">
+
+        <eu.siacs.conversations.scribbles.widget.VerticalSlideColorPicker
+            android:id="@+id/video_color_picker"
+            android:layout_width="32dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="80dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:pickerBorderColor="@color/core_white"
+            app:pickerBorderWidth="3dp"
+            app:pickerColors="@array/scribble_colors" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/video_color_palette"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/video_color_picker"
+            app:layout_constraintTop_toBottomOf="@+id/video_color_picker"
+            app:layout_constraintVertical_bias="0.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Processing overlay -->
+    <FrameLayout
+        android:id="@+id/processing_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ProgressBar
+                android:id="@+id/processing_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:max="100" />
+
+            <TextView
+                android:id="@+id/processing_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/processing_video"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One requester row in the Voice requests dialog: a checkbox labelled with the
+     requester's room nickname. -->
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_request_checkbox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:paddingVertical="4dp"
+    android:textAppearance="?textAppearanceBodyLarge" />

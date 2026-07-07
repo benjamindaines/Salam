@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <merge>
+
+        <LinearLayout
+            android:id="@+id/quote_media_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/quote_media_pipe"
+                android:layout_width="3dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="8dp" />
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/quote_media_preview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:minWidth="36dp"
+                    android:minHeight="36dp"
+                    android:maxWidth="100dp"
+                    android:maxHeight="100dp"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersVeryLight" />
+
+                <ImageView
+                    android:id="@+id/quote_media_play_overlay"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_play_overlay"
+                    android:src="@drawable/ic_play_circle_24dp"
+                    android:scaleType="centerInside"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/quote_media_icon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_vertical"
+                android:scaleType="centerInside"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/quote_media_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="4dp"
+                android:textAppearance="?textAppearanceBodyMedium"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quote_media_button"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                app:backgroundTint="#1F000000"
+                app:strokeColor="#30000000"
+                app:strokeWidth="1dp"
+                app:cornerRadius="20dp"
+                android:textColor="?colorOnSurface"
+                app:iconTint="?colorOnSurface"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:visibility="gone"
+                app:iconSize="24dp" />
+
+            <RelativeLayout
+                android:id="@+id/quote_audio_player"
+                android:layout_width="@dimen/audio_player_width"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:id="@+id/quote_audio_avatar_container"
+                    android:layout_width="56dp"
+                    android:layout_height="48dp"
+                    android:layout_centerVertical="true">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/quote_audio_avatar"
+                        android:layout_width="@dimen/quote_audio_avatar_size"
+                        android:layout_height="@dimen/quote_audio_avatar_size"
+                        android:layout_gravity="center"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
+
+                    <TextView
+                        android:id="@+id/quote_speed_button"
+                        android:layout_width="54dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_speed_circle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="2dp"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="8sp"
+                        android:autoSizeMaxTextSize="14sp"
+                        android:text="1×"
+                        android:textColor="?colorOnSurface"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/quote_play_pause"
+                    style="@style/Widget.Conversations.OutlinedIconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/quote_audio_avatar_container"
+                    app:icon="@drawable/ic_play_rounded_24dp"
+                    app:iconSize="34dp" />
+
+                <eu.siacs.conversations.ui.widget.WaveformView
+                    android:id="@+id/quote_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/quote_play_pause"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/quote_runtime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/quote_progress"
+                    android:layout_toEndOf="@+id/quote_play_pause"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="?textAppearanceBodySmall" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/sender_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="4dp"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/url_preview_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/background_url_preview_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/url_preview_card_image"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedTopMedium" />
+
+            <TextView
+                android:id="@+id/url_preview_card_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?textAppearanceBodyMedium"
+                android:textColor="?colorOnSurface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/url_preview_card_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?textAppearanceBodySmall"
+                android:textColor="?colorOnSurface"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/url_preview_card_link_icon"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/ic_link_24dp"
+                    app:tint="?colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/url_preview_card_site"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textAppearance="?textAppearanceBodySmall"
+                    android:textColor="?colorOnSurface" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/url_preview_card_favicon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="6dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.RoundedCornersVeryLight" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/message_body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="4dp"
+            android:breakStrategy="simple"
+            android:longClickable="false"
+            android:textAppearance="?textAppearanceBodyMedium" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="0dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/message_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:background="@color/gray_800"
+                android:longClickable="true"
+                android:scaleType="centerCrop" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/download_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+                app:backgroundTint="#1F000000"
+                app:strokeColor="#30000000"
+                app:strokeWidth="1dp"
+                app:cornerRadius="20dp"
+                android:textColor="?colorOnSurface"
+                app:iconTint="?colorOnSurface"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="4dp"
+            android:longClickable="true"
+            android:visibility="gone"
+            app:iconSize="24dp" />
+
+        <RelativeLayout
+            android:id="@+id/audio_player"
+            android:layout_width="@dimen/audio_player_width"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="0dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Avatar / Speed button share this spot, left of play button -->
+            <FrameLayout
+                android:id="@+id/audio_avatar_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:minHeight="70dp"
+                android:paddingStart="8dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:paddingEnd="0dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/audio_avatar"
+                    android:layout_width="@dimen/audio_avatar_size"
+                    android:layout_height="@dimen/audio_avatar_size"
+                    android:layout_gravity="center"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
+
+                <!-- Speed button replaces avatar during playback -->
+                <TextView
+                    android:id="@+id/speed_button"
+                    android:layout_width="54dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_speed_circle"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="2dp"
+                    android:singleLine="true"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="8sp"
+                    android:autoSizeMaxTextSize="14sp"
+                    android:text="1×"
+                    android:textColor="?colorOnSurface"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/play_pause"
+                style="@style/Widget.Conversations.OutlinedIconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@+id/audio_avatar_container"
+                android:layout_marginStart="-6dp"
+                app:icon="@drawable/ic_play_rounded_24dp"
+                app:iconSize="34dp" />
+
+            <eu.siacs.conversations.ui.widget.WaveformView
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@+id/play_pause"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/runtime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/progress"
+                android:layout_alignStart="@+id/progress"
+                android:layout_marginTop="9dp"
+                android:textAppearance="?textAppearanceBodySmall" />
+        </RelativeLayout>
+
+    </merge>
+</layout>

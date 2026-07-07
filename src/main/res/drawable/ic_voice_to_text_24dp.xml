@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Mic (capsule + stem + base) on the left and three text lines on the right:
+         "voice to text". Drawn to fill the viewport centred on y12; scaled ~10% so
+         its apparent size matches the emoji / keyboard icons that share this button. -->
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="1.1"
+        android:scaleY="1.1">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M4.25,6 A2,2 0 0 1 8.25,6 L8.25,11 A2,2 0 0 1 4.25,11 Z M5.6,15 h1.3 v3 h-1.3 z M3.75,18 h5 v1.4 h-5 z M12,5.5 h9 v1.8 h-9 z M12,11.1 h9 v1.8 h-9 z M12,16.7 h6 v1.8 h-6 z" />
+        <!-- Mic cradle (the U under the capsule) -->
+        <path
+            android:strokeColor="@android:color/white"
+            android:strokeWidth="1.4"
+            android:strokeLineCap="round"
+            android:pathData="M2.75,11 a3.5,3.5 0 0 0 7,0" />
+    </group>
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background for the compose-time URL preview card. Uses the same
+     ?colorSurface as the parent input field so the card blends in instead
+     of standing out as a slightly-elevated tile (which is the look the
+     ?colorSurfaceContainerHigh quote-preview drawable produces on dark
+     themes). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="?colorSurface" />
+    <corners android:radius="8dp" />
+</shape>

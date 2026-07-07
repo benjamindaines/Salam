@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_reply"
+        android:icon="@drawable/ic_reply_24dp"
+        android:title="@string/reply"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_forward"
+        android:icon="@drawable/ic_forward_24dp"
+        android:title="@string/forward"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_edit"
+        android:icon="@drawable/ic_edit_24dp"
+        android:title="@string/edit"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_rotate"
+        android:icon="@drawable/ic_rotate_right_24dp"
+        android:title="@string/action_rotate"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/ic_share_24dp"
+        android:title="@string/share"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_info"
+        android:icon="@drawable/ic_info_24dp"
+        android:title="@string/action_info"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_jump_to_chat"
+        android:title="@string/view_conversation"
+        app:showAsAction="never" />
+</menu>

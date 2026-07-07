@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar chip for disappearing messages: a hollow clock circle with the
+     duration ("24h"/"7d"/"90d") inside it — one self-describing glyph. Sits
+     left of the overflow menu; tap opens the duration/off dialog. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ephemeral_chip"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:clickable="true"
+    android:focusable="true"
+    android:minWidth="48dp"
+    android:paddingHorizontal="6dp">
+
+    <TextView
+        android:id="@+id/ephemeral_chip_text"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_gravity="center"
+        android:background="@drawable/ic_disappearing_24dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:paddingTop="3dp"
+        android:textColor="?attr/colorControlNormal"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        tools:text="24h" />
+</FrameLayout>

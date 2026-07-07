@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/story_section_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/story_section_label"
+        style="?textAppearanceLabelLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAllCaps="true"
+        android:textColor="?colorPrimary"
+        android:textStyle="bold"
+        tools:text="RECENT" />
+
+    <ImageView
+        android:id="@+id/story_section_caret"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:contentDescription="@string/stories_section_hidden"
+        android:src="@drawable/ic_chevron_right_24dp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</LinearLayout>

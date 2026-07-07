@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="QuickReactionEmoji">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:background">?selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Theme.Conversations3.FullScreen" parent="@style/Theme.Conversations3">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+
+
+    <!-- Like FullScreen but with a translucent window, so the swipe-up dismiss
+         can fade the story background to transparent and reveal the chat behind
+         (mirrors Theme.Conversations3.MediaViewer). -->
+    <style name="Theme.Conversations3.StoryViewer" parent="@style/Theme.Conversations3.FullScreen">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Conversations3.SplashScreen" parent="@style/Theme.Conversations3">
+        <item name="android:windowBackground">@drawable/background_splash_screen</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="Theme.Conversations3.Dialog" parent="@style/Theme.Conversations3">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+
+    <style name="Theme.Conversations3" parent="Theme.Material3.Light.NoActionBar">
+        <item name="windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">?colorSurface</item>
+        <item name="android:colorBackground">?colorSurface</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer</item>
+        <item name="colorError">@color/md_theme_light_error</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer</item>
+        <item name="colorOnError">@color/md_theme_light_onError</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer</item>
+        <item name="android:colorBackground">@color/md_theme_light_background</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground</item>
+        <item name="colorSurface">@color/md_theme_light_surface</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorSurfaceContainerLowest">#EFEAE2</item>
+        <item name="colorSurfaceContainerLow">#F5F0E9</item>
+        <item name="colorSurfaceContainer">#F0F0F0</item>
+        <item name="colorSurfaceContainerHigh">#FFFFFF</item>
+        <item name="colorSurfaceContainerHighest">#F0F2F5</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface</item>
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_inversePrimary</item>
+        <!-- Unify the keyboard/D-pad focus highlight (and touch ripple) on list
+             rows with the teal used to highlight selected message bubbles
+             (MessageAdapter: 0x30008268). -->
+        <item name="colorControlHighlight">#30008268</item>
+        <item name="android:colorControlHighlight">#30008268</item>
+        <item name="materialCardViewStyle">@style/Widget.Conversations.CardView</item>
+        <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay</item>
+        <!-- Clean white popups/menus (no surface tint) -->
+        <item name="popupMenuStyle">@style/Widget.Conversations.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.Conversations.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Conversations.PopupMenu</item>
+        <item name="android:contextPopupMenuStyle">@style/Widget.Conversations.ContextMenu</item>
+        <!-- Silence the D-pad navigation tick inside popup/overflow/spinner lists
+             (these are separate windows the per-list and activity intercepts can't
+             reach). Taps still click. -->
+        <item name="dropDownListViewStyle">@style/Widget.Conversations.DropDownListView</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.Conversations.DropDownListView</item>
+
+        <item name="alertDialogTheme">@style/Theme.Conversations3.Dialog.Alert</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Conversations3.Dialog.Alert</item>
+        <!-- Toolbar and tabs -->
+        <item name="toolbarStyle">@style/Widget.Conversations.Toolbar</item>
+        <item name="tabStyle">@style/Widget.Conversations.TabLayout</item>
+    </style>
+
+    <style name="Theme.Conversations3.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">?colorSurface</item>
+        <item name="android:colorBackground">?colorSurface</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay.Dark</item>
+        <item name="colorPrimary">@color/md_theme_dark_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md_theme_dark_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_dark_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_dark_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_dark_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_dark_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_dark_onTertiaryContainer</item>
+        <item name="colorError">@color/md_theme_dark_error</item>
+        <item name="colorErrorContainer">@color/md_theme_dark_errorContainer</item>
+        <item name="colorOnError">@color/md_theme_dark_onError</item>
+        <item name="colorOnErrorContainer">@color/md_theme_dark_onErrorContainer</item>
+        <item name="android:colorBackground">@color/md_theme_dark_background</item>
+        <item name="colorOnBackground">@color/md_theme_dark_onBackground</item>
+        <item name="colorSurface">@color/md_theme_dark_surface</item>
+        <item name="colorOnSurface">@color/md_theme_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_dark_outline</item>
+        <item name="colorSurfaceContainerLowest">#0B141A</item>
+        <item name="colorSurfaceContainerLow">#141E25</item>
+        <item name="colorSurfaceContainer">#1A262E</item>
+        <item name="colorSurfaceContainerHigh">#233138</item>
+        <item name="colorSurfaceContainerHighest">#1F2C34</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_dark_inverseOnSurface</item>
+        <item name="colorSurfaceInverse">@color/md_theme_dark_inverseSurface</item>
+        <item name="colorPrimaryInverse">@color/md_theme_dark_inversePrimary</item>
+        <!-- Unify the keyboard/D-pad focus highlight (and touch ripple) on list
+             rows with the teal used to highlight selected message bubbles
+             (MessageAdapter: 0x30008268). -->
+        <item name="colorControlHighlight">#30008268</item>
+        <item name="android:colorControlHighlight">#30008268</item>
+        <!-- Clean dark popups/menus (no surface tint) -->
+        <item name="popupMenuStyle">@style/Widget.Conversations.PopupMenu.Dark</item>
+        <item name="android:popupMenuStyle">@style/Widget.Conversations.PopupMenu.Dark</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Conversations.PopupMenu.Dark</item>
+        <item name="android:contextPopupMenuStyle">@style/Widget.Conversations.ContextMenu.Dark</item>
+        <!-- Silence the D-pad navigation tick inside popup/overflow/spinner lists. -->
+        <item name="dropDownListViewStyle">@style/Widget.Conversations.DropDownListView</item>
+        <item name="android:dropDownListViewStyle">@style/Widget.Conversations.DropDownListView</item>
+
+        <item name="alertDialogTheme">@style/Theme.Conversations3.Dialog.Alert.Dark</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Conversations3.Dialog.Alert.Dark</item>
+        <item name="materialCardViewStyle">@style/Widget.Conversations.CardView</item>
+        <!-- Toolbar and tabs (dark) -->
+        <item name="toolbarStyle">@style/Widget.Conversations.Toolbar</item>
+        <item name="tabStyle">@style/Widget.Conversations.TabLayout</item>
+    </style>
+
+    <!-- Flush toolbar — surface background, colored title -->
+    <style name="Widget.Conversations.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?colorSurface</item>
+        <item name="titleTextColor">?colorOnSurface</item>
+        <item name="subtitleTextColor">?colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?colorOnSurface</item>
+        <item name="actionMenuTextColor">?colorOnSurface</item>
+        <item name="android:textColorSecondary">?colorOnSurface</item>
+        <item name="colorControlNormal">?colorOnSurface</item>
+        <item name="android:colorControlNormal">?colorOnSurface</item>
+    </style>
+
+    <!-- Flush tabs — surface background, primary accent -->
+    <style name="Widget.Conversations.TabLayout" parent="Widget.Material3.TabLayout">
+        <item name="android:background">?colorSurface</item>
+        <item name="tabTextColor">?colorOnSurfaceVariant</item>
+        <item name="tabSelectedTextColor">?colorPrimary</item>
+        <item name="tabIndicatorColor">?colorPrimary</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+    </style>
+
+    <style name="MaterialPreferenceThemeOverlay" parent="@style/PreferenceThemeOverlay">
+        <item name="switchPreferenceCompatStyle">@style/MaterialSwitchPreference</item>
+        <item name="alertDialogTheme">@style/Theme.Conversations3.Dialog.Alert</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Conversations3.Dialog.Alert</item>
+    </style>
+
+    <style name="MaterialPreferenceThemeOverlay.Dark" parent="@style/PreferenceThemeOverlay">
+        <item name="switchPreferenceCompatStyle">@style/MaterialSwitchPreference</item>
+        <item name="alertDialogTheme">@style/Theme.Conversations3.Dialog.Alert.Dark</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Conversations3.Dialog.Alert.Dark</item>
+    </style>
+
+    <style name="MaterialSwitchPreference" parent="@style/Preference.SwitchPreferenceCompat.Material">
+        <item name="widgetLayout">@layout/preference_material_switch</item>
+    </style>
+
+    <!-- Rounder bubbles -->
+    <style name="ShapeAppearance.RoundedCornersMedium" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.RoundedCornersLight" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.RoundedCornersVeryLight" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">4dp</item>
+    </style>
+
+    <!-- Top-only rounded corners — used by hero images that sit above a
+         rounded-card background so the image doesn't poke past the card. -->
+    <style name="ShapeAppearance.RoundedTopMedium" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">8dp</item>
+        <item name="cornerSizeTopRight">8dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+<style name="TextAppearance.Conversations.BrandTitle" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ShapeAppearance.Circular" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Audio play button — no circle, just the icon -->
+    <style name="Widget.Conversations.OutlinedIconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="strokeWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="rippleColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Outlined card style — adapts to theme -->
+    <style name="Widget.Conversations.CardView" parent="Widget.Material3.CardView.Outlined">
+        <item name="strokeColor">?colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Clean popup menus — light -->
+    <style name="Widget.Conversations.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_light</item>
+    </style>
+
+    <!-- Inner list of popup/overflow/spinner windows. NOTE: do NOT set
+         android:soundEffectsEnabled=false here to silence the D-pad nav tick —
+         that flag is all-or-nothing and also kills the item-CLICK sound, so
+         choosing a kebab/menu item went silent. The framework creates this
+         popup list itself (can't be swapped for a nav-only-silent subclass), so
+         we leave sound effects on; the click feedback matters more than the
+         tick. Activity-level navigation is still silenced via XmppActivity. -->
+    <style name="Widget.Conversations.DropDownListView" parent="Widget.AppCompat.ListView.DropDown" />
+
+    <!-- Clean popup menus — dark -->
+    <style name="Widget.Conversations.PopupMenu.Dark" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_dark</item>
+    </style>
+
+    <!-- Alert dialog — light -->
+    <style name="Theme.Conversations3.Dialog.Alert" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="elevationOverlayEnabled">false</item>
+        <!-- Unified dialog buttons: affirmative green, Cancel/neutral gray.
+             Destructive (red) dialogs still override their button colour after
+             show(), which wins over these defaults. -->
+        <item name="buttonBarPositiveButtonStyle">@style/Salam.Dialog.Button.Primary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Salam.Dialog.Button.Neutral</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Salam.Dialog.Button.Neutral</item>
+        <!-- Flat dialog surface: M3 defaults the dialog container to
+             colorSurfaceContainerHigh, which we set well above colorSurface, so
+             the empty button-bar strip read as a lighter "highlight" band. Pin
+             the container to colorSurface so the whole dialog is one flat tone. -->
+        <item name="alertDialogStyle">@style/Salam.MaterialAlertDialog</item>
+    </style>
+
+    <!-- Alert dialog — dark -->
+    <style name="Theme.Conversations3.Dialog.Alert.Dark" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Salam.Dialog.Button.Primary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Salam.Dialog.Button.Neutral</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Salam.Dialog.Button.Neutral</item>
+        <item name="alertDialogStyle">@style/Salam.MaterialAlertDialog</item>
+    </style>
+
+    <!-- Pins the M3 dialog container to the body surface (see alertDialogStyle
+         above) so dialogs render as one flat tone instead of a lighter slab. -->
+    <style name="Salam.MaterialAlertDialog" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">?attr/colorSurface</item>
+    </style>
+
+    <!-- Affirmative dialog button = green; Cancel/neutral = gray. -->
+    <style name="Salam.Dialog.Button.Primary" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/md_theme_light_primary</item>
+    </style>
+    <style name="Salam.Dialog.Button.Neutral" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/story_ring_viewed</item>
+    </style>
+
+    <!-- Context popup menu — light -->
+    <style name="Widget.Conversations.ContextMenu" parent="@android:style/Widget.Material.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_light</item>
+    </style>
+
+    <!-- Context popup menu — dark -->
+    <style name="Widget.Conversations.ContextMenu.Dark" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_dark</item>
+    </style>
+
+    <!-- Media viewer: edge-to-edge with transparent bars -->
+    <style name="Theme.Conversations3.MediaViewer" parent="@style/Theme.Conversations3">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <!-- Theme overlay for selection bar — matches toolbar menu icon colors -->
+    <style name="ThemeOverlay.SelectionBar" parent="">
+        <item name="colorControlNormal">?colorOnSurfaceVariant</item>
+        <item name="android:colorControlNormal">?colorOnSurfaceVariant</item>
+    </style>
+
+</resources>

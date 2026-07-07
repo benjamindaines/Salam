@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_ephemeral_timer"
+        android:orderInCategory="12"
+        android:title="@string/ephemeral_messages"
+        android:visible="false"
+        app:actionLayout="@layout/action_ephemeral_chip"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_voice_requests"
+        android:orderInCategory="8"
+        android:title="@string/voice_requests_title"
+        android:visible="false"
+        app:actionLayout="@layout/action_voice_request_badge"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_ongoing_call"
+        android:icon="@drawable/ic_phone_in_talk_24dp"
+        android:orderInCategory="9"
+        android:title="@string/return_to_ongoing_call"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_audio_call"
+        android:icon="@drawable/ic_call_24dp"
+        android:orderInCategory="10"
+        android:title="@string/audio_call"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_video_call"
+        android:icon="@drawable/ic_videocam_24dp"
+        android:orderInCategory="11"
+        android:title="@string/video_call"
+        app:showAsAction="always" />
+    <!-- Encryption moved to contact/group details -->
+    <!-- Attachment is now handled by the inline drawer in the input bar -->
+    <item
+        android:id="@+id/action_contact_details"
+        android:orderInCategory="39"
+        android:title="@string/action_contact_details"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_muc_details"
+        android:icon="@drawable/ic_group_24dp"
+        android:orderInCategory="40"
+        android:title="@string/action_muc_details"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_invite"
+        android:orderInCategory="45"
+        android:title="@string/invite_contact"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_request_voice"
+        android:orderInCategory="46"
+        android:title="@string/request_voice"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_ping"
+        android:orderInCategory="47"
+        android:title="@string/action_ping"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_search"
+        android:orderInCategory="48"
+        android:title="@string/search_messages"
+        app:showAsAction="never" />
+    <item
+        android:orderInCategory="70"
+        android:title="@string/more_options">
+        <menu>
+            <item
+                android:id="@+id/action_toggle_pinned"
+                android:orderInCategory="71"
+                android:title="@string/add_to_favorites"
+                app:showAsAction="never" />
+
+            <item
+                android:id="@+id/action_mute"
+                android:orderInCategory="72"
+                android:title="@string/disable_notifications"
+                app:showAsAction="never" />
+            <item
+                android:id="@+id/action_unmute"
+                android:orderInCategory="72"
+                android:title="@string/enable_notifications"
+                app:showAsAction="never" />
+
+            <item
+                android:id="@+id/action_clear_history"
+                android:orderInCategory="73"
+                android:title="@string/action_clear_history"
+                app:showAsAction="never" />
+
+            <item
+                android:id="@+id/action_archive"
+                android:orderInCategory="74"
+                android:title="@string/action_archive_chat"
+                app:showAsAction="never" />
+
+            <item
+                android:id="@+id/action_set_custom_bg"
+                android:orderInCategory="75"
+                android:title="@string/custom_background"
+                app:showAsAction="never" />
+
+            <item
+                android:id="@+id/action_delete_custom_bg"
+                android:orderInCategory="76"
+                android:title="@string/delete_background"
+                app:showAsAction="never" />
+        </menu>
+    </item>
+
+
+</menu>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar action for moderators: a mic glyph with a small count badge in the
+     corner showing the number of pending XEP-0045 voice requests. Tap opens the
+     approve/disapprove dialog. Mirrors action_ephemeral_chip. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/voice_request_chip"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:clickable="true"
+    android:focusable="true"
+    android:minWidth="48dp"
+    android:paddingHorizontal="6dp">
+
+    <ImageView
+        android:id="@+id/voice_request_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center"
+        android:contentDescription="@string/voice_requests_title"
+        android:src="@drawable/ic_mic_24dp" />
+
+    <eu.siacs.conversations.ui.widget.UnreadCountCustomView
+        android:id="@+id/voice_request_badge"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="4dp"
+        app:backgroundColor="?colorPrimary"
+        app:textColor="?colorOnPrimary" />
+</FrameLayout>

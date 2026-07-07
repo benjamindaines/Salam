@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Debug builds carry the ".debug" applicationId suffix, so a debug install
+        and a release install are two separate packages that can both be signed
+        into the same XMPP account on one device. Each would register its own
+        self-managed Telecom PhoneAccount and create a competing RINGING
+        Connection for the same incoming call, which makes Telecom show the stuck
+        "answering will end your ongoing call" Android-System notification.
+
+        Default call integration OFF for debug builds so the debug install does
+        not claim the call alongside the release install. Overrides
+        @bool/call_integration from src/main; users can still toggle it back on
+        in Settings -> Notifications.
+    -->
+    <bool name="call_integration">false</bool>
+</resources>

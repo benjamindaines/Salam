@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PING!!! message color (softer red for dark theme) -->
+    <color name="ping_message">#FFFF6B6B</color>
+
+    <!-- URL preview card overlay — light translucent inset on dark bubbles. -->
+    <color name="url_preview_card_overlay">#1FFFFFFF</color>
+
+    <!-- "Delete as moderator" — soft lavender so the text stays
+         legible against the dark dialog surface (deep purple from the
+         light theme would lose contrast). -->
+    <color name="moderate_delete_text">#D0BCFF</color>
+
+    <!-- DANE-verified shield tint — lighter Material Blue (Blue 300) so it
+         stays readable against the dark account row; the light-theme Blue 700
+         would muddy out on dark surfaces. -->
+    <color name="shield_verified_tint">#64B5F6</color>
+</resources>

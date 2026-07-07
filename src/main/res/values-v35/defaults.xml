@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15+ (API 35+): match original Conversations' effective behaviour.
+         Upstream force-disables self-managed call integration on 15+ (the
+         SDK_INT < 35 guard in CallIntegration.selfManagedAvailable) because of a
+         self-managed ConnectionService regression, so it never runs there. We
+         removed that guard so the feature is *available* again and the toggle is
+         visible, but we default it OFF here so out of the box it stays on the
+         legacy AppRTC path — exactly like stock Conversations. Bluetooth works
+         100% on that path (the AppRTC managers are byte-identical to upstream).
+         Users who want OS-routed call integration can opt in via Settings.
+         Android 14 and below default ON (see values/defaults.xml). -->
+    <bool name="call_integration">false</bool>
+</resources>

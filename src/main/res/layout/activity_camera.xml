@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Tap-to-focus ring -->
+    <View
+        android:id="@+id/focus_ring"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/focus_ring"
+        android:visibility="gone" />
+
+    <!-- Top bar: close button only. fitsSystemWindows lifts the close
+         button below the status-bar inset on every device instead of a
+         hardcoded 32dp; matches the editor HUD. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:fitsSystemWindows="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/close_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="Close"
+            android:padding="6dp"
+            android:src="@drawable/ic_close_24dp"
+            app:tint="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Bottom bar: [lock] [shutter] [flash] [flip] -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#40000000"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- Left side: flip + lock (flip hides during recording, lock appears) -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/flip_camera_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Flip camera"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_flip_camera_36dp"
+                app:tint="@android:color/white" />
+
+            <ImageView
+                android:id="@+id/lock_icon"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_lock_open_outline_24dp"
+                android:visibility="gone"
+                app:tint="@android:color/white" />
+        </FrameLayout>
+
+        <!-- Shutter button -->
+        <FrameLayout
+            android:id="@+id/shutter_button"
+            android:layout_width="72dp"
+            android:layout_height="72dp">
+
+            <View
+                android:id="@+id/shutter_outer"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center"
+                android:background="@drawable/shutter_button_outer" />
+
+            <View
+                android:id="@+id/shutter_inner"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/shutter_button_inner" />
+        </FrameLayout>
+
+        <!-- Right side: flash -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/flash_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Flash"
+                android:src="@drawable/ic_flash_off_24dp"
+                app:tint="@android:color/white" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Recording timer -->
+    <TextView
+        android:id="@+id/recording_timer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="64dp"
+        android:background="@drawable/bg_recording_timer"
+        android:elevation="2dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:text="00:00"
+        android:textColor="@android:color/white"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+</FrameLayout>

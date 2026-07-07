@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outer ring drawn at the FrameLayout's full bounds. The inner avatar
+     ShapeableImageView uses padding to render at a smaller diameter so a
+     clean gap sits between the ring stroke and the avatar content. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="2dp"
+        android:color="@color/story_ring_unviewed" />
+    <solid android:color="@android:color/transparent" />
+</shape>

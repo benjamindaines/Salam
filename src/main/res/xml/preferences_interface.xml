@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/appearance">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/dynamic_colors"
+            android:icon="@drawable/ic_palette_24dp"
+            android:key="dynamic_colors"
+            android:summary="@string/pref_dynamic_colors_summary"
+            android:title="@string/pref_dynamic_colors" />
+        <ListPreference
+            android:defaultValue="@string/theme"
+            android:entries="@array/themes"
+            android:entryValues="@array/themes_values"
+            android:icon="@drawable/ic_dark_mode_24dp"
+            android:key="theme"
+            android:title="@string/pref_light_dark_mode"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="medium"
+            android:entries="@array/font_sizes"
+            android:entryValues="@array/font_sizes_values"
+            android:icon="@drawable/ic_text_fields_24dp"
+            android:key="font_size"
+            android:summary="@string/pref_font_size_summary"
+            android:title="@string/pref_font_size"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:icon="@drawable/ic_forum_24dp"
+            app:fragment="eu.siacs.conversations.ui.fragment.settings.InterfaceBubblesSettingsFragment"
+            app:summary="@string/pref_chat_bubbles_summary"
+            app:title="@string/pref_chat_bubbles" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/show_dynamic_tags"
+            android:icon="@drawable/ic_label_24dp"
+            android:key="show_dynamic_tags"
+            android:summary="@string/pref_show_dynamic_tags_summary"
+            android:title="@string/pref_show_dynamic_tags" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_circle_24dp"
+            android:key="show_presence_dots"
+            android:summary="@string/pref_show_presence_dots_summary"
+            android:title="@string/pref_show_presence_dots" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/chat_filter_tabs"
+            android:icon="@drawable/ic_forum_24dp"
+            android:key="chat_filter_tabs"
+            android:summary="@string/pref_chat_filter_tabs_summary"
+            android:title="@string/pref_chat_filter_tabs" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_visibility_off"
+            android:key="hide_stories_badge"
+            android:summary="@string/pref_hide_stories_badge_summary"
+            android:title="@string/pref_hide_stories_badge" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_lock_24dp"
+            android:key="limit_history_to_account_age"
+            android:summary="@string/pref_limit_history_to_account_age_summary"
+            android:title="@string/pref_limit_history_to_account_age" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:icon="@drawable/ic_delete_24dp"
+            android:key="hide_deleted_messages"
+            android:summary="@string/pref_hide_deleted_messages_summary"
+            android:title="@string/pref_hide_deleted_messages" />
+
+
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_category_operating_system">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/allow_screenshots"
+            android:icon="@drawable/ic_screenshot_24dp"
+            android:key="allow_screenshots"
+            android:summary="@string/pref_allow_screenshots_summary"
+            android:title="@string/pref_allow_screenshots" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_input_options">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/scroll_to_bottom"
+            android:icon="@drawable/ic_vertical_align_bottom_24dp"
+            android:key="scroll_to_bottom"
+            android:summary="@string/pref_scroll_to_bottom_summary"
+            android:title="@string/pref_scroll_to_bottom" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/start_searching"
+            android:icon="@drawable/ic_search_24dp"
+            android:key="start_searching"
+            android:summary="@string/pref_start_search_summary"
+            android:title="@string/pref_start_search" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/bluetooth_voice_recording"
+            android:icon="@drawable/ic_headset_mic_24dp"
+            android:key="bluetooth_voice_recording"
+            android:summary="@string/pref_bluetooth_voice_recording_summary"
+            android:title="@string/pref_bluetooth_voice_recording" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_keyboard_options">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/display_enter_key"
+            android:icon="@drawable/ic_keyboard_return_24dp"
+            android:key="display_enter_key"
+            android:summary="@string/pref_display_enter_key_summary"
+            android:title="@string/pref_display_enter_key" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/enter_is_send"
+            android:icon="@drawable/ic_send_24dp"
+            android:key="enter_is_send"
+            android:summary="@string/pref_enter_is_send_summary"
+            android:title="@string/pref_enter_is_send" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/voice_to_text_button"
+            android:icon="@drawable/ic_voice_to_text_24dp"
+            android:key="voice_to_text_button"
+            android:summary="@string/pref_voice_to_text_summary"
+            android:title="@string/pref_voice_to_text" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_category_physical_keyboard">
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/start_chating"
+            android:icon="@drawable/ic_keyboard_24dp"
+            android:key="start_chating"
+            android:summary="@string/pref_start_chat_summary"
+            android:title="@string/pref_start_chat" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/disable_navigation_sounds"
+            android:icon="@drawable/ic_volume_off_24dp"
+            android:key="disable_navigation_sounds"
+            android:summary="@string/pref_disable_navigation_sounds_summary"
+            android:title="@string/pref_disable_navigation_sounds" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/keyboard_shortcuts"
+            android:icon="@drawable/ic_keyboard_return_24dp"
+            android:key="keyboard_shortcuts"
+            android:summary="@string/pref_keyboard_shortcuts_summary"
+            android:title="@string/pref_keyboard_shortcuts" />
+        <SwitchPreferenceCompat
+            android:defaultValue="@bool/tap_to_select_bubble"
+            android:icon="@drawable/ic_touch_app_24dp"
+            android:key="tap_to_select_bubble"
+            android:summary="@string/pref_tap_to_select_bubble_summary"
+            android:title="@string/pref_tap_to_select_bubble" />
+    </PreferenceCategory>
+</PreferenceScreen>

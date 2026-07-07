@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-requester row in the Voice requests dialog: just the nickname, no
+     checkbox (nothing to multi-select). Approve/Decline act on this one user. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_request_label"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:paddingVertical="4dp"
+    android:textAppearance="?textAppearanceBodyLarge" />

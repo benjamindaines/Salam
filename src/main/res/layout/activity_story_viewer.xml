@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/story_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Background for text stories -->
+    <View
+        android:id="@+id/story_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Image display -->
+    <ImageView
+        android:id="@+id/story_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- Video display (centered, aspect-ratio preserved) -->
+    <FrameLayout
+        android:id="@+id/story_video_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <VideoView
+            android:id="@+id/story_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- Black cover drawn over the video while the next segment loads/prepares,
+         so the previous video's last frame doesn't linger on the surface until
+         the new one renders. Hidden when the first frame is shown. -->
+    <View
+        android:id="@+id/story_video_cover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:visibility="gone" />
+
+    <!-- Text display -->
+    <TextView
+        android:id="@+id/story_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingHorizontal="32dp"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:visibility="gone"
+        tools:text="Hello world!" />
+
+    <!-- Loading spinner (shown while image loads) -->
+    <ProgressBar
+        android:id="@+id/story_loading"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- Left/right tap zones (BELOW the top overlay so overlay buttons get priority) -->
+    <View
+        android:id="@+id/tap_left"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start" />
+
+    <View
+        android:id="@+id/tap_right"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end" />
+
+    <!-- Swipe-up-to-reply hint: an upward double-chevron + "Reply" that rises
+         from the bottom edge as the user drags up. Non-clickable so touches pass
+         through to the tap zones. Driven entirely from the swipe handler. -->
+    <LinearLayout
+        android:id="@+id/reply_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="44dp"
+        android:alpha="0"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/reply_hint_arrow"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:contentDescription="@string/reply"
+            android:rotation="180"
+            android:src="@drawable/ic_keyboard_double_arrow_down_24dp"
+            app:tint="@android:color/white" />
+
+        <TextView
+            android:id="@+id/reply_hint_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/reply"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Top overlay: progress bars + sender info (LAST = drawn on top, receives touch first) -->
+    <LinearLayout
+        android:id="@+id/top_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#40000000"
+        android:orientation="vertical"
+        android:paddingTop="48dp"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- Progress segments — height comes from the inflated 3dp bars. -->
+        <LinearLayout
+            android:id="@+id/progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <!-- Sender info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/viewer_avatar_frame"
+                android:layout_width="40dp"
+                android:layout_height="40dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/viewer_avatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Circular" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/viewer_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Alice" />
+
+                <TextView
+                    android:id="@+id/viewer_timestamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#B0FFFFFF"
+                    android:textSize="12sp"
+                    tools:text="2 hours ago" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/viewer_lock"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_lock_open_outline_24dp"
+                app:tint="#FF9800"
+                android:contentDescription="@string/not_encrypted"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/viewer_overflow"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="6dp"
+                android:background="?android:selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_more_horiz_24dp"
+                android:visibility="gone"
+                app:tint="@android:color/white" />
+
+            <ImageButton
+                android:id="@+id/viewer_mute"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="6dp"
+                android:background="?android:selectableItemBackgroundBorderless"
+                android:contentDescription="Mute"
+                android:src="@drawable/ic_volume_up_24dp"
+                android:visibility="gone"
+                app:tint="@android:color/white" />
+
+            <ImageButton
+                android:id="@+id/viewer_close"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="6dp"
+                android:background="?android:selectableItemBackgroundBorderless"
+                android:contentDescription="@android:string/cancel"
+                android:src="@drawable/ic_close_24dp"
+                app:tint="@android:color/white" />
+
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

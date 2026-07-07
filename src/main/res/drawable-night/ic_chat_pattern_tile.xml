@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+
+    <!-- Chat bubble — upper left area -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M8,22 Q8,18 12,18 L24,18 Q28,18 28,22 L28,28 Q28,32 24,32 L17,32 L14,36 L14,32 Q8,32 8,28 Z" />
+
+    <!-- Star — offset upper right -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M105,10 L107,15 L112,15 L108,18 L110,23 L105,20 L100,23 L102,18 L98,15 L103,15 Z" />
+
+    <!-- Smiley — mid-left, staggered down -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M42,50 A7,7 0 1,1 42,49.99" />
+    <path
+        android:fillColor="#1C2B33"
+        android:pathData="M39,48 A1.1,1.1 0 1,1 39,47.99" />
+    <path
+        android:fillColor="#1C2B33"
+        android:pathData="M45,48 A1.1,1.1 0 1,1 45,47.99" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1"
+        android:pathData="M39,53 Q42,56 45,53" />
+
+    <!-- Lock — far right, vertically centered -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M120,38 Q120,34 124,34 Q128,34 128,38 L128,42 L120,42 Z M118,42 L130,42 L130,51 L118,51 Z M124,45 L124,48" />
+
+    <!-- Heart — lower left -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M12,82 C12,78 16,77 18,80 C20,77 24,78 24,82 C24,86 18,90 18,90 C18,90 12,86 12,82 Z" />
+
+    <!-- Wifi arcs — center right area -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M88,68 Q93,62 98,68" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M85,72 Q93,60 101,72" />
+
+    <!-- Music note — mid lower center -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M62,88 L62,78 L69,76 L69,86 M62,88 A2.5,2.5 0 1,1 62,87.99 M69,86 A2.5,2.5 0 1,1 69,85.99" />
+
+    <!-- Phone — bottom left offset -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M30,118 Q28,115 30,113 L32,111 Q34,113 36,115 L34,117 Q37,121 41,124 L43,122 Q45,124 47,126 L45,128 Q43,130 40,128 Q34,124 30,118 Z" />
+
+    <!-- Photo — right side lower -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M100,100 L100,112 L118,112 L118,100 Z M104,108 L108,103 L112,108 L115,105 L117,108" />
+
+    <!-- Dot cluster — upper center gap fill -->
+    <path
+        android:fillColor="#1C2B33"
+        android:pathData="M68,28 A1.3,1.3 0 1,1 68,27.99" />
+    <path
+        android:fillColor="#1C2B33"
+        android:pathData="M73,25 A1.3,1.3 0 1,1 73,24.99" />
+    <path
+        android:fillColor="#1C2B33"
+        android:pathData="M71,31 A1.3,1.3 0 1,1 71,30.99" />
+
+    <!-- Paper plane — bottom right corner area -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M125,120 L138,114 L127,130 L130,122 Z" />
+
+    <!-- Link chain — near top edge shifted -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M48,5 Q48,1 52,1 L54,1 Q58,1 58,5 M46,7 Q46,11 50,11 L52,11 Q56,11 56,7" />
+
+    <!-- Microphone — lower center-left gap -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M82,108 A3,3 0 0,1 82,114 A3,3 0 0,1 82,108 M78,113 Q78,118 82,118 Q86,118 86,113 M82,118 L82,121 M79,121 L85,121" />
+
+    <!-- Clock — bottom edge (wraps to top when tiled) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1C2B33"
+        android:strokeWidth="1.1"
+        android:pathData="M8,130 A5,5 0 1,1 8,129.99 M8,126 L8,130 L12,132" />
+
+</vector>

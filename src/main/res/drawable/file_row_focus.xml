@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground for a file-list row: the standard filled focus highlight shown
+     only when the row has D-pad focus. Spans the full row width (the wrapper),
+     so the whole row highlights — not just the bubble. Used with
+     android:duplicateParentState so it tracks the item's focus. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <color android:color="?attr/colorControlHighlight" />
+    </item>
+    <item>
+        <color android:color="@android:color/transparent" />
+    </item>
+</selector>

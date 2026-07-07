@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout"
+    tools:background="@color/gray_800">
+
+    <!-- fitsSystemWindows turns the status-bar inset into top padding on
+         this container so the X / undo / etc. row clears the status bar
+         (and display cutouts) on every device, instead of relying on a
+         hardcoded 32dp margin. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fitsSystemWindows="true"
+        android:layout_marginHorizontal="10dp">
+
+        <!-- Top row: [X] [undo] [delete] ... [confirm/save] -->
+        <ImageView
+            android:id="@+id/scribble_close_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/cancel"
+            android:padding="6dp"
+            android:src="@drawable/ic_close_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/undo_delete_container"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/scribble_close_button"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/scribble_undo_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/undo"
+                android:padding="6dp"
+                android:src="@drawable/ic_undo_32" />
+
+            <ImageView
+                android:id="@+id/scribble_delete_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/delete"
+                android:padding="6dp"
+                android:src="@drawable/ic_trash_filled_32"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/scribble_save_confirm_barrier"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="scribble_confirm_button,scribble_save_button,scribble_send_button" />
+
+        <ImageView
+            android:id="@+id/scribble_confirm_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/ok"
+            android:padding="6dp"
+            android:src="@drawable/ic_check_white_24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/scribble_send_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/send_message"
+            android:padding="6dp"
+            android:src="@drawable/ic_send_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/scribble_save_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_universal_overlay"
+            android:contentDescription="@string/attach_file"
+            android:padding="6dp"
+            android:src="@drawable/ic_attach_file_24dp"
+            app:tint="@android:color/white"
+            app:layout_constraintEnd_toStartOf="@id/scribble_send_button"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/scribble_quality_button"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="4dp"
+            android:minWidth="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:background="@drawable/bg_image_editor_pill"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/scribble_save_button"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/scribble_view_once_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="4dp"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:background="@drawable/bg_image_editor_pill"
+            android:contentDescription="@string/view_once_media"
+            android:src="@drawable/ic_view_once_24dp"
+            app:layout_constraintEnd_toStartOf="@id/scribble_quality_button"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Tools vertically centered on the left -->
+        <LinearLayout
+            android:id="@+id/scribble_toolbar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/scribble_close_button"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.4">
+
+            <ImageView
+                android:id="@+id/scribble_text_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_add_text"
+                android:padding="4dp"
+                android:src="@drawable/ic_text_32" />
+
+            <ImageView
+                android:id="@+id/scribble_draw_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_brush_marker"
+                android:padding="4dp"
+                android:src="@drawable/ic_brush_marker_32" />
+
+            <ImageView
+                android:id="@+id/scribble_highlight_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_brush_highlight"
+                android:padding="4dp"
+                android:src="@drawable/ic_brush_highlight_32" />
+
+            <ImageView
+                android:id="@+id/scribble_eraser_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_eraser"
+                android:padding="4dp"
+                android:src="@drawable/ic_eraser_32"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/scribble_blur_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_blur"
+                android:padding="4dp"
+                android:src="@drawable/ic_blur_on_white_24" />
+
+            <ImageView
+                android:id="@+id/scribble_crop_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_crop"
+                android:padding="4dp"
+                android:src="@drawable/ic_crop_32" />
+
+            <ImageView
+                android:id="@+id/scribble_crop_flip"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_flip"
+                android:padding="4dp"
+                android:src="@drawable/ic_flip_32" />
+
+            <ImageView
+                android:id="@+id/scribble_crop_rotate"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/circle_universal_overlay"
+                android:contentDescription="@string/ImageEditorHud_rotate"
+                android:padding="4dp"
+                android:src="@drawable/ic_rotate_32" />
+        </LinearLayout>
+
+        <!-- Hidden sticker button (kept for code reference) -->
+        <ImageView
+            android:id="@+id/scribble_sticker_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Color picker on the right -->
+        <eu.siacs.conversations.scribbles.widget.VerticalSlideColorPicker
+            android:id="@+id/scribble_color_picker"
+            android:layout_width="32dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scribble_confirm_button"
+            app:pickerBorderColor="@color/core_white"
+            app:pickerBorderWidth="3dp"
+            app:pickerColors="@array/scribble_colors" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/scribble_color_palette"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginBottom="8dp"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/scribble_color_picker"
+            app:layout_constraintTop_toBottomOf="@+id/scribble_color_picker"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <TextView
+            android:id="@+id/scribble_blur_help_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="14dp"
+            android:shadowColor="@color/black"
+            android:shadowRadius="15"
+            android:text="@string/ImageEditorHud_draw_anywhere_to_blur"
+            android:textColor="@color/core_white"
+            app:layout_constraintBottom_toTopOf="@+id/scribble_thickness_selector" />
+
+        <!-- Crop aspect presets: FREE (default) / 1:1 / 4:3 / 16:9.
+             Visible only in CROP mode. -->
+        <LinearLayout
+            android:id="@+id/scribble_crop_aspect_selector"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@+id/scribble_crop_aspect_free"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/pill_crop_preset"
+                android:minWidth="56dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/crop_aspect_free"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/scribble_crop_aspect_1_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/pill_crop_preset"
+                android:minWidth="56dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/crop_aspect_1_1"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/scribble_crop_aspect_4_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/pill_crop_preset"
+                android:minWidth="56dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/crop_aspect_4_3"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/scribble_crop_aspect_16_9"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/pill_crop_preset"
+                android:minWidth="56dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/crop_aspect_16_9"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Brush thickness picker: small / medium (default) / large.
+             Visible only in DRAW, HIGHLIGHT, BLUR, ERASE modes. -->
+        <LinearLayout
+            android:id="@+id/scribble_thickness_selector"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageView
+                android:id="@+id/scribble_thickness_small"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/circle_thickness_button"
+                android:contentDescription="@string/ImageEditorHud_thickness"
+                android:src="@drawable/ic_thickness_small" />
+
+            <ImageView
+                android:id="@+id/scribble_thickness_medium"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/circle_thickness_button"
+                android:contentDescription="@string/ImageEditorHud_thickness"
+                android:src="@drawable/ic_thickness_medium" />
+
+            <ImageView
+                android:id="@+id/scribble_thickness_large"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/circle_thickness_button"
+                android:contentDescription="@string/ImageEditorHud_thickness"
+                android:src="@drawable/ic_thickness_large" />
+
+            <ImageView
+                android:id="@+id/scribble_thickness_xlarge"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/circle_thickness_button"
+                android:contentDescription="@string/ImageEditorHud_thickness"
+                android:src="@drawable/ic_thickness_xlarge" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</merge>
