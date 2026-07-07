@@ -75,4 +75,20 @@ public class Conversations extends Application {
     public boolean hasEnabledAccount() {
         return DatabaseBackend.AccountWithOptions.hasEnabledAccount(getAccounts());
     }
+
+    // Anon session JID 
+    @SuppressLint("StaticFieldLeak")
+    private volatile String activeAnonymousSessionJid;
+
+    public void setActiveAnonymousSession(final String bareJid) {
+        this.activeAnonymousSessionJid = bareJid;
+    }
+
+    public void clearActiveAnonymousSession() {
+        this.activeAnonymousSessionJid = null;
+    }
+
+    public String getActiveAnonymousSession() {
+        return this.activeAnonymousSessionJid;
+    }
 }

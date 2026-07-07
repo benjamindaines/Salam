@@ -314,6 +314,10 @@ public class MiniUri {
         public static final String PARAMETER_PRE_AUTH = "preauth";
         public static final String PARAMETER_IBR = "ibr";
         public static final String PARAMETER_BODY = "body";
+        
+        // Anon additions 
+        public static final String PARAMETER_ANON = "anon";
+        public static final String PARAMETER_PASSWORD = "password";
 
         private final Jid jid;
 
@@ -412,6 +416,22 @@ public class MiniUri {
 
         public boolean isYesIbr() {
             return "y".equalsIgnoreCase(getParameter(PARAMETER_IBR));
+        }
+
+        // Salam extension. The anonymous auth VirtualHost, or null/empty when
+        // this is not an anonymous-join URI.
+        public String getAnonHost() {
+            return getParameter(PARAMETER_ANON);
+        }
+
+        public String getRoomPassword() {
+            return getParameter(PARAMETER_PASSWORD);
+        }
+
+        public boolean isAnonymousJoin() {
+            return isAddress()
+                    && isAction(ACTION_JOIN)
+                    && !Strings.isNullOrEmpty(getAnonHost());
         }
 
         public Http asInvitationUri() {

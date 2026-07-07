@@ -66,12 +66,26 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
     public static final int OPTION_QUICKSTART_AVAILABLE = 10;
     public static final int OPTION_SOFT_DISABLED = 11;
 
+    // Disposable anonymous "account." For use with group chats.  
+    // No roster, no history, no OMEMO.  Ignored by the setup wizard.
+    // Doesn't exist after use.  Attempts to live for 20min after the app 
+    // goes into the background.  Depends on whether the OS kills it. 
+    // The app getting killed doe result in a "dirty depart," new session 
+    // needs to be established upon re-entering the app in that case.
+    public static final int OPTION_EPHEMERAL = 12;
+
     private static final String KEY_PGP_SIGNATURE = "pgp_signature";
     private static final String KEY_PGP_ID = "pgp_id";
     private static final String KEY_PINNED_MECHANISM = "pinned_mechanism";
     public static final String KEY_SOS_URL = "sos_url";
     public static final String KEY_PRE_AUTH_REGISTRATION_TOKEN = "pre_auth_registration";
     public static final String KEY_HISTORY_FLOOR = "history_floor";
+    
+    // Anon account session
+    public static final String KEY_ANON_ROOM = "anon_room";
+    public static final String KEY_ANON_PASSWORD = "anon_password";
+    public static final String KEY_ANON_NICK = "anon_nick";
+    
     protected final JSONObject keys;
     protected Jid jid;
     protected String password;
@@ -240,6 +254,11 @@ public class Account extends AbstractEntity implements AvatarService.Avatar {
 
     public boolean isEnabled() {
         return !isOptionSet(Account.OPTION_DISABLED);
+    }
+
+    // Salam: true for a throwaway anonymous group-chat session.
+    public boolean isEphemeral() {
+        return isOptionSet(Account.OPTION_EPHEMERAL);
     }
 
     public boolean isConnectionEnabled() {

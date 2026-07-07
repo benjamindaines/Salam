@@ -1366,4 +1366,21 @@
     <string name="update_ready_text">Tap to install the new version of %1$s</string>
     <string name="update_channel_name">App updates</string>
     <string name="checking_compatibility">Checking compatibility…</string>
+
+    <!-- Salam anonymous group-chat kiosk -->
+    <string name="anon_join_title">Join chat</string>
+    <string name="anon_join_heading">You\'re invited to</string>
+    <string name="anon_join_subheading">Pick a nickname to join this group chat. No account needed.</string>
+    <string name="anon_join_nickname_hint">Nickname</string>
+    <string name="anon_join_button">Join chat</string>
+    <string name="anon_join_need_nick">Please enter a nickname</string>
+    <string name="anon_join_invalid">This invite is not valid</string>
+    <string name="anon_join_failed">Could not join the chat (%1$s)</string>
+    <string name="anon_join_timeout">Could not connect. Please check your network and try again.</string>
+    <string name="anon_leave_title">Leave chat?</string>
+    <string name="anon_leave_message">You\'ll be disconnected from this group chat. You can rejoin later from the welcome screen.</string>
+    <string name="anon_leave_confirm">Leave</string>
+    <string name="anon_rejoin_title">Previous chats</string>
+    <string name="anon_rejoin_button">Rejoin a previous chat</string>
+    <string name="anon_rejoin_meta">as %1$s · %2$s</string>
 </resources>

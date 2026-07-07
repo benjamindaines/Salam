@@ -10,7 +10,9 @@ import de.gultsch.common.MiniUri;
 import eu.siacs.conversations.Config;
 import eu.siacs.conversations.Conversations;
 import eu.siacs.conversations.R;
+import eu.siacs.conversations.entities.Account;
 import eu.siacs.conversations.persistance.DatabaseBackend;
+import eu.siacs.conversations.ui.AnonymousJoinActivity;
 import eu.siacs.conversations.ui.EditAccountActivity;
 import eu.siacs.conversations.ui.ShareWithActivity;
 import eu.siacs.conversations.ui.StartConversationActivity;
@@ -42,6 +44,16 @@ public class XmppUriLauncher {
         Log.d(Config.LOGTAG, "trying to launch: " + uri);
         final Intent intent;
         final var jid = uri.asJid();
+
+        if (uri.isAnonymousJoin() && jid != null && !hasRealAccount(accounts)) {
+            final Intent anon = new Intent(context, AnonymousJoinActivity.class);
+            anon.putExtra(AnonymousJoinActivity.EXTRA_ROOM, jid.asBareJid().toString());
+            anon.putExtra(AnonymousJoinActivity.EXTRA_ANON_HOST, uri.getAnonHost());
+            anon.putExtra(AnonymousJoinActivity.EXTRA_PASSWORD, uri.getRoomPassword());
+            anon.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            this.context.startActivity(anon);
+            return;
+        }
         if (SignupUtils.isSupportTokenRegistry() && uri.isAddress() && jid != null) {
             final String preAuth = uri.getParameter(MiniUri.Xmpp.PARAMETER_PRE_AUTH);
             if (uri.isAction(MiniUri.Xmpp.ACTION_REGISTER)) {
@@ -117,6 +129,16 @@ public class XmppUriLauncher {
             return;
         }
         this.context.startActivity(intent);
+    }
+
+    private static boolean hasRealAccount(
+            final Collection<DatabaseBackend.AccountWithOptions> accounts) {
+        for (final var account : accounts) {
+            if (account != null && !account.isOptionSet(Account.OPTION_EPHEMERAL)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void showError(@StringRes int error) {

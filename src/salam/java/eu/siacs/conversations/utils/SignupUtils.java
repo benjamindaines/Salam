@@ -8,6 +8,7 @@ import eu.siacs.conversations.Config;
 import eu.siacs.conversations.Conversations;
 import eu.siacs.conversations.entities.Account;
 import eu.siacs.conversations.persistance.DatabaseBackend;
+import eu.siacs.conversations.ui.AnonymousChatActivity;
 import eu.siacs.conversations.ui.ConversationsActivity;
 import eu.siacs.conversations.ui.EditAccountActivity;
 import eu.siacs.conversations.ui.MagicCreateActivity;
@@ -51,6 +52,13 @@ public class SignupUtils {
     }
 
     public static Intent getRedirectionIntent(final Context context) {
+        final String anonSession = Conversations.getInstance(context).getActiveAnonymousSession();
+        if (anonSession != null) {
+            final Intent kiosk = new Intent(context, AnonymousChatActivity.class);
+            kiosk.putExtra(AnonymousChatActivity.EXTRA_ACCOUNT, anonSession);
+            kiosk.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            return kiosk;
+        }
         final var state = getSetupState(Conversations.getInstance(context).getAccounts());
         Log.d(Config.LOGTAG, "setup state: " + state);
         final Intent intent;
@@ -77,13 +85,20 @@ public class SignupUtils {
 
     private static SetupState getSetupState(
             final Collection<DatabaseBackend.AccountWithOptions> accounts) {
-        if (accounts.isEmpty()) {
+
+        final var realAccounts =
+                accounts.stream()
+                        .filter(a -> a != null && !a.isOptionSet(Account.OPTION_EPHEMERAL))
+                        .collect(java.util.stream.Collectors.toList());
+        if (realAccounts.isEmpty()) {
             return new None();
         }
         final var pending =
-                Iterables.all(accounts, a -> !a.isOptionSet(Account.OPTION_LOGGED_IN_SUCCESSFULLY));
+                Iterables.all(
+                        realAccounts,
+                        a -> !a.isOptionSet(Account.OPTION_LOGGED_IN_SUCCESSFULLY));
         if (pending) {
-            return new Pending(Iterables.getFirst(accounts, null));
+            return new Pending(Iterables.getFirst(realAccounts, null));
         }
         return new Done();
     }
