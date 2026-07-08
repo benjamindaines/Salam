@@ -334,6 +334,24 @@
                 <data android:host="xmpp" />
             </intent-filter>
         </activity>
+        <!-- Salam anonymous group-chat kiosk. Not exported: these are only ever
+             started internally after an anonymous-join QR is recognised. -->
+        <activity
+            android:name=".ui.AnonymousJoinActivity"
+            android:label="@string/anon_join_title"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Conversations3"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity
+            android:name=".ui.AnonymousChatActivity"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Conversations3"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".ui.RejoinAnonymousActivity"
+            android:label="@string/anon_rejoin_title"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Conversations3" />
         <activity
             android:name=".ui.StartConversationActivity"
             android:exported="true"

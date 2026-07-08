@@ -25,6 +25,7 @@ import eu.siacs.conversations.R;
 import eu.siacs.conversations.databinding.ActivityWelcomeBinding;
 import eu.siacs.conversations.entities.Account;
 import eu.siacs.conversations.services.XmppConnectionService;
+import eu.siacs.conversations.utils.AnonymousChatStore;
 import eu.siacs.conversations.utils.Compatibility;
 import eu.siacs.conversations.utils.InstallReferrerUtils;
 import eu.siacs.conversations.utils.SignupUtils;
@@ -144,6 +145,18 @@ public class WelcomeActivity extends QrCodeProcessingActivity
                     addInviteUri(intent);
                     startActivity(intent);
                 });
+        
+       final android.widget.Button rejoinAnonymous =
+                binding.getRoot().findViewById(R.id.rejoin_anonymous);
+        if (rejoinAnonymous != null) {
+            if (AnonymousChatStore.isEmpty(this)) {
+                rejoinAnonymous.setVisibility(android.view.View.GONE);
+            } else {
+                rejoinAnonymous.setVisibility(android.view.View.VISIBLE);
+                rejoinAnonymous.setOnClickListener(
+                        v -> startActivity(new Intent(this, RejoinAnonymousActivity.class)));
+            }
+        }
     }
 
     @Override

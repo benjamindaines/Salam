@@ -1,3 +1,12 @@
+## Known issues:
+- Not every QR generator does a proper job, enclosing the uri in single quotes seems to help with the one I'm using.
+- URI must be structured with `anon=anon.host.address` not sure if this is standards compliant or not
+- Crashes if you try to attach an image from the gallery while in an account-free session. This happens even if you've manually granted the permissions to access all photos on the device.
+- Would be beter to display the "Name" of the group chat, rather than its JID on the "login" screen.
+- Enter-to-send cannot be enabled, as there is no access to the app settings. Will likely see if I can enable-by-default this.
+- Upon joining MUC, user doesn't appear, nor download history until after they send a first message. 
+- Would be nice to be able to view the room topic / info. 
+
 <h1>Salam<a href="https://islamware.cybertopia.xyz"><img align="right" src="https://islamware.cybertopia.xyz/badges/c-cpp-java-js-go-rust.svg" alt="// ISLAMWARE"></a></h1>
 
 The very first word in instant messaging.

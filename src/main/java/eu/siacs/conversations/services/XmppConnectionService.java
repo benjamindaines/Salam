@@ -90,6 +90,7 @@ import eu.siacs.conversations.ui.interfaces.OnAvatarPublication;
 import eu.siacs.conversations.ui.interfaces.OnMediaLoaded;
 import eu.siacs.conversations.ui.interfaces.OnSearchResultsAvailable;
 import eu.siacs.conversations.utils.AccountUtils;
+import eu.siacs.conversations.utils.AnonymousSessionManager;
 import eu.siacs.conversations.utils.Compatibility;
 import eu.siacs.conversations.utils.ConversationsFileObserver;
 import eu.siacs.conversations.utils.CryptoHelper;
@@ -1392,6 +1393,12 @@ public class XmppConnectionService extends Service {
         for (final var account : this.accounts) {
             account.setXmppConnection(new XmppConnection(account, this));
         }
+        // hanging anon session cleaned
+        this.accounts = databaseBackend.getAccounts();
+        for (final var account : this.accounts) {
+            account.setXmppConnection(new XmppConnection(account, this));
+        }
+        
         final boolean hasEnabledAccounts = hasEnabledAccounts();
         toggleSetProfilePictureActivity(hasEnabledAccounts);
         reconfigurePushDistributor();
